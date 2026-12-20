@@ -1,17 +1,38 @@
-# fluttermediabelajararab
+# Zimo React Native
 
-A new Flutter project.
+Port React Native berbasis Expo untuk aplikasi Zimo. Project ini menargetkan Android dan iOS dari satu codebase dan tetap memakai backend PHP yang sama:
 
-## Getting Started
+`https://apiaplikasi.jokiweb.com/fluttergamezimo`
 
-This project is a starting point for a Flutter application.
+## Menjalankan
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+npm install
+npm start
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Lalu pilih Android atau iOS dari Expo CLI. Untuk native build:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+npm run android
+npm run ios
+```
+
+Validasi TypeScript:
+
+```bash
+npm run typecheck
+```
+
+## Cakupan port
+
+- Splash dan pilihan bahasa Indonesia/English dengan persistensi AsyncStorage.
+- Login, register, pemulihan token, dan logout melalui endpoint PHP existing.
+- Survei gizi 11 langkah, penyimpanan ke `survei/simpan.php`, hasil risiko anemia, dan hasil BMI.
+- Beranda Zimo dengan metrik asupan, koin, pengingat survei, menu fitur, serta modal panel.
+- Survei ulang dari beranda mempertahankan nama karakter lama.
+- Aset karakter utama dipindahkan ke `assets/`.
+
+Game interaktif dan panel data detail yang masih ada di Flutter dapat dipindahkan sebagai iterasi berikutnya di dalam modal/panel yang sudah disiapkan. Backend tidak perlu diubah untuk menjalankan port ini.
+
+Kode Flutter/Dart lama diarsipkan di folder `_flutter_backup/` (di luar project ini) dan tidak dipakai lagi.

@@ -14,15 +14,17 @@ if ($gambar === "" || strlen($gambar) > 1500000) {
 
 // Daftar nama dari database dikirim supaya AI memakai nama yang sama (gizi dihitung dari tabel, bukan dari AI = hemat token)
 $daftar = implode(",", array_column(ambilSemua("SELECT nama_id FROM makanan"), "nama_id"));
-$balasan = tanyaGambar(
+$jawaban = tanyaGambar(
     "Foto makanan. Tulis tiap bahan/lauk yang terlihat + perkiraan berat (gram), nama dalam Bahasa Indonesia, pakai nama ini bila mirip: $daftar. " .
     'Balas JSON: {"items":[{"nama":"","gram":0}]}, maks 8 item, bukan makanan = items kosong.',
     $gambar
 );
+$balasan = $jawaban["content"];
 // Antisipasi balasan dibungkus ```json ... ```
 $hasil = $balasan && preg_match("/\{.*\}/s", $balasan, $m) ? json_decode($m[0], true) : null;
 if (!is_array($hasil) || !isset($hasil["items"])) {
-    kirim(["success" => false, "message" => "AI belum bisa membaca foto, coba lagi atau isi manual"], 502);
+    $pesan = $jawaban["error"] ?? "AI belum bisa membaca foto, coba lagi atau isi manual";
+    kirim(["success" => false, "message" => $pesan], 502);
 }
 
 $items = [];

@@ -4,6 +4,7 @@ include "../helpers/jwt.php";
 include "../koneksi.php";
 include "../helpers/db.php";
 include "../helpers/quest.php";
+include "../helpers/streak.php";
 
 $userId = wajibLogin();
 $questId = (int) (ambilInput()["quest_id"] ?? 0);
@@ -21,5 +22,6 @@ if (ambilSatu("SELECT id FROM quest_klaim WHERE user_id = ? AND quest_id = ? AND
 
 jalankan("INSERT INTO quest_klaim (user_id, quest_id, tanggal) VALUES (?, ?, CURDATE())", "ii", $userId, $questId);
 tambahKoin($userId, (int) $quest["hadiah"]);
+catatStreak($userId);
 
 kirim(["success" => true, "message" => "Hadiah diambil", "koin_didapat" => (int) $quest["hadiah"], "user" => dataUser($userId)]);

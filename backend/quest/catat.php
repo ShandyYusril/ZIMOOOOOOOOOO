@@ -4,6 +4,7 @@ include "../helpers/jwt.php";
 include "../koneksi.php";
 include "../helpers/db.php";
 include "../helpers/quest.php";
+include "../helpers/streak.php";
 
 $userId = wajibLogin();
 $kode = ambilInput()["kode"] ?? "";
@@ -15,6 +16,7 @@ if ($target === 0) {
 }
 if (progresQuest($userId, $kode) < $target) {
     jalankan("INSERT INTO catatan_harian (user_id, tanggal, jenis, jumlah) VALUES (?, CURDATE(), ?, 1)", "is", $userId, $kode);
+    catatStreak($userId);
 }
 
 kirim(["success" => true, "message" => "Tercatat"]);

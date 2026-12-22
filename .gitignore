@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.jsbundle
+android/
+ios/
+.DS_Store
+backend/rahasia.php
+backend_update.zip
+zimo_flutter/backend_update.zip
+_flutter_backup/

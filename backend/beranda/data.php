@@ -12,7 +12,7 @@ $survei = $baris ? dataSurvei($baris) : null;
 
 $asupan = ambilSatu(
     "SELECT COALESCE(SUM(kalori), 0) AS energi, COALESCE(SUM(protein), 0) AS protein, COALESCE(SUM(lemak), 0) AS lemak, COALESCE(SUM(karbo), 0) AS karbo
-     FROM makan WHERE user_id = ? AND DATE(created_at) = CURDATE()",
+     FROM makan WHERE user_id = ? AND DATE(created_at) = CURRENT_DATE",
     "i",
     $userId
 );

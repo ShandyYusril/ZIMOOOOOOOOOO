@@ -15,7 +15,7 @@ if ($target === 0) {
     kirim(["success" => false, "message" => "Jenis catatan tidak valid"], 400);
 }
 if (progresQuest($userId, $kode) < $target) {
-    jalankan("INSERT INTO catatan_harian (user_id, tanggal, jenis, jumlah) VALUES (?, CURDATE(), ?, 1)", "is", $userId, $kode);
+    jalankan("INSERT INTO catatan_harian (user_id, tanggal, jenis, jumlah) VALUES (?, CURRENT_DATE, ?, 1)", "is", $userId, $kode);
     catatStreak($userId);
 }
 

@@ -39,7 +39,7 @@ if ($instanId !== null) {
         $userId, $temanId, $isi
     );
 }
-$id = mysqli_insert_id($koneksi);
+$id = idTerakhir();
 $row = ambilSatu("SELECT id, pengirim_id, instan_id, isi, created_at FROM pesan WHERE id = ?", "i", $id);
 kirim([
     "success" => true,

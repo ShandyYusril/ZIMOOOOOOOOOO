@@ -3,7 +3,9 @@
 // (tidak ikut git). Salin dari backend/rahasia.contoh.php kalau belum ada.
 $fileRahasia = __DIR__ . "/../rahasia.php";
 if (is_file($fileRahasia)) require_once $fileRahasia;
-if (!defined("DEEPSEEK_API_KEY")) define("DEEPSEEK_API_KEY", "");
+if (!defined("DEEPSEEK_API_KEY")) {
+    define("DEEPSEEK_API_KEY", getenv("DEEPSEEK_API_KEY") ?: "");
+}
 const DEEPSEEK_MODEL = "deepseek-flash";
 
 // Kirim foto (base64 JPEG) + instruksi singkat ke DeepSeek vision.
@@ -34,7 +36,6 @@ function tanyaGambar($instruksi, $base64, $maxToken = 250)
     $respon = curl_exec($ch);
     $curlError = curl_error($ch);
     $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
 
     if ($respon === false) {
         return ["content" => null, "error" => "Tidak bisa terhubung ke DeepSeek: " . $curlError];

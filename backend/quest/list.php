@@ -12,7 +12,7 @@ foreach ($data as &$q) {
     $q["target"] = (int) $q["target"];
     $q["hadiah"] = (int) $q["hadiah"];
     $q["progres"] = min(progresQuest($userId, $q["kode"]), $q["target"]);
-    $q["diklaim"] = (bool) ambilSatu("SELECT id FROM quest_klaim WHERE user_id = ? AND quest_id = ? AND tanggal = CURDATE()", "ii", $userId, $q["id"]);
+    $q["diklaim"] = (bool) ambilSatu("SELECT id FROM quest_klaim WHERE user_id = ? AND quest_id = ? AND tanggal = CURRENT_DATE", "ii", $userId, $q["id"]);
     $q["manual"] = in_array($q["kode"], ["tidur", "air", "manis"]);
 }
 

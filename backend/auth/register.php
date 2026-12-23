@@ -24,6 +24,6 @@ if (ambilSatu("SELECT id FROM users WHERE email = ?", "s", $email)) {
 
 $hash = password_hash($password, PASSWORD_DEFAULT);
 jalankan("INSERT INTO users (nama, email, password) VALUES (?, ?, ?)", "sss", $nama, $email, $hash);
-$userId = mysqli_insert_id($koneksi);
+$userId = idTerakhir();
 
 kirim(["success" => true, "message" => "Registrasi berhasil", "token" => buatToken($userId), "user" => dataUser($userId)], 201);

@@ -1,7 +1,12 @@
 <?php
 // JWT HS256 native (tanpa library)
-const JWT_SECRET = "zimo-rahasia-ganti-saat-produksi";
 const JWT_EXPIRED = 60 * 60 * 24 * 7; // 7 hari
+
+function rahasiaJwt()
+{
+    $dariEnv = getenv("JWT_SECRET");
+    return ($dariEnv !== false && $dariEnv !== "") ? $dariEnv : "zimo-rahasia-lokal-ganti-saat-produksi";
+}
 
 function base64UrlEncode($data)
 {
@@ -17,7 +22,7 @@ function buatToken($userId)
 {
     $header = base64UrlEncode(json_encode(["alg" => "HS256", "typ" => "JWT"]));
     $payload = base64UrlEncode(json_encode(["sub" => $userId, "exp" => time() + JWT_EXPIRED]));
-    $signature = base64UrlEncode(hash_hmac("sha256", "$header.$payload", JWT_SECRET, true));
+    $signature = base64UrlEncode(hash_hmac("sha256", "$header.$payload", rahasiaJwt(), true));
     return "$header.$payload.$signature";
 }
 
@@ -29,7 +34,7 @@ function cekToken($token)
         return null;
     }
     [$header, $payload, $signature] = $bagian;
-    $benar = base64UrlEncode(hash_hmac("sha256", "$header.$payload", JWT_SECRET, true));
+    $benar = base64UrlEncode(hash_hmac("sha256", "$header.$payload", rahasiaJwt(), true));
     if (!hash_equals($benar, $signature)) {
         return null;
     }

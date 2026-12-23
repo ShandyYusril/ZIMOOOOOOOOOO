@@ -41,7 +41,7 @@ jalankan(
     "iisidssiissids",
     $userId, $usia, $gender, $tinggi, $berat, $aktivitas, $alergi, $kesemutan, $kulitKering, $sayur, $minuman, $risiko, $imt, $status
 );
-$id = mysqli_insert_id($koneksi);
+$id = idTerakhir();
 
 kirim([
     "success" => true,

@@ -32,7 +32,7 @@ if (!$user) {
         jalankan("UPDATE users SET google_id = ? WHERE id = ?", "si", $googleId, $user["id"]);
     } else {
         jalankan("INSERT INTO users (nama, email, google_id) VALUES (?, ?, ?)", "sss", $nama, $email, $googleId);
-        $user = ["id" => mysqli_insert_id($koneksi)];
+        $user = ["id" => idTerakhir()];
     }
 }
 

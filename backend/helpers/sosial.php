@@ -40,7 +40,7 @@ function pastikanTeman($a, $b)
 function daftarTeman($userId)
 {
     $rows = ambilSemua(
-        "SELECT u.id, u.nama, u.nama_karakter, u.email FROM pertemanan p JOIN users u ON u.id = IF(p.pengirim_id = ?, p.penerima_id, p.pengirim_id) WHERE (p.pengirim_id = ? OR p.penerima_id = ?) AND p.status = 'diterima' ORDER BY u.nama ASC",
+        "SELECT u.id, u.nama, u.nama_karakter, u.email FROM pertemanan p JOIN users u ON u.id = CASE WHEN p.pengirim_id = ? THEN p.penerima_id ELSE p.pengirim_id END WHERE (p.pengirim_id = ? OR p.penerima_id = ?) AND p.status = 'diterima' ORDER BY u.nama ASC",
         "iii",
         $userId, $userId, $userId
     );

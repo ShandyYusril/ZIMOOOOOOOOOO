@@ -4,8 +4,8 @@
 // akan menyalakan api streak tanpa membuat baris ganda.
 function catatStreak($userId)
 {
-    if (!ambilSatu("SELECT id FROM catatan_harian WHERE user_id = ? AND tanggal = CURDATE() AND jenis = 'streak' LIMIT 1", "i", $userId)) {
-        jalankan("INSERT INTO catatan_harian (user_id, tanggal, jenis, jumlah) VALUES (?, CURDATE(), 'streak', 1)", "i", $userId);
+    if (!ambilSatu("SELECT id FROM catatan_harian WHERE user_id = ? AND tanggal = CURRENT_DATE AND jenis = 'streak' LIMIT 1", "i", $userId)) {
+        jalankan("INSERT INTO catatan_harian (user_id, tanggal, jenis, jumlah) VALUES (?, CURRENT_DATE, 'streak', 1)", "i", $userId);
     }
 }
 

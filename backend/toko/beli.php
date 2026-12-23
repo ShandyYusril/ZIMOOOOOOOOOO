@@ -17,7 +17,7 @@ if (ambilSatu("SELECT id FROM item_user WHERE user_id = ? AND item_id = ?", "ii"
 
 // Potong koin hanya kalau cukup (dicek di query supaya aman dari klik ganda)
 $stmt = jalankan("UPDATE users SET koin = koin - ? WHERE id = ? AND koin >= ?", "iii", $item["harga"], $userId, $item["harga"]);
-if (mysqli_stmt_affected_rows($stmt) === 0) {
+if (jumlahBaris($stmt) === 0) {
     kirim(["success" => false, "message" => "Koin tidak cukup"], 400);
 }
 jalankan("INSERT INTO item_user (user_id, item_id) VALUES (?, ?)", "ii", $userId, $itemId);

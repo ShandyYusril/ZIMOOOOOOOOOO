@@ -13,7 +13,7 @@ if (!$streak["bisa_pulihkan"]) {
 
 $biaya = 500;
 $stmt = jalankan("UPDATE users SET koin = koin - ? WHERE id = ? AND koin >= ?", "iii", $biaya, $userId, $biaya);
-if (mysqli_stmt_affected_rows($stmt) !== 1) {
+if (jumlahBaris($stmt) !== 1) {
     kirim(["success" => false, "message" => "Koin tidak cukup untuk memulihkan streak"], 400);
 }
 

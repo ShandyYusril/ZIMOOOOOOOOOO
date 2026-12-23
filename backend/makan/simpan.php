@@ -44,7 +44,7 @@ jalankan(
     "issiddd",
     $userId, $jenis, mb_substr($menu, 0, 100), $kalori, round($total["protein"], 1), round($total["lemak"], 1), round($total["karbo"], 1)
 );
-$makanId = mysqli_insert_id($koneksi);
+$makanId = idTerakhir();
 foreach ($hitung as [$nama, $kategori, $gram, $kal]) {
     jalankan("INSERT INTO makan_item (makan_id, nama, kategori, gram, kalori) VALUES (?, ?, ?, ?, ?)", "issii", $makanId, $nama, $kategori, $gram, $kal);
 }
@@ -66,7 +66,7 @@ foreach (preg_split("/[,;\n]+/", $survei["alergi"] ?? "") as $a) {
 }
 
 // Koin hanya untuk 3 catatan makan pertama tiap hari
-$hariIni = ambilSatu("SELECT COUNT(*) AS n FROM makan WHERE user_id = ? AND DATE(created_at) = CURDATE()", "i", $userId)["n"];
+$hariIni = ambilSatu("SELECT COUNT(*) AS n FROM makan WHERE user_id = ? AND DATE(created_at) = CURRENT_DATE", "i", $userId)["n"];
 $koin = $hariIni <= 3 ? 500 : 0;
 if ($koin > 0) {
     tambahKoin($userId, $koin);

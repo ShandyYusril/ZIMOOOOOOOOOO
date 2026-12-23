@@ -16,6 +16,9 @@ if (!$row || (int) $row["user_id"] !== (int) $userId) {
 jalankan("DELETE FROM instan_item WHERE instan_id = ?", "i", $id);
 jalankan("DELETE FROM instan_suka WHERE instan_id = ?", "i", $id);
 jalankan("DELETE FROM instan_dilihat WHERE instan_id = ?", "i", $id);
+if (ZIMO_DB_DRIVER === "pgsql") {
+    jalankan("DELETE FROM instan_foto WHERE instan_id = ?", "i", $id);
+}
 jalankan("DELETE FROM instan WHERE id = ?", "i", $id);
 $foto = (string) $row["foto"];
 if (strpos($foto, "uploads/instan/") === 0) {

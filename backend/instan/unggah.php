@@ -56,19 +56,23 @@ if ($caption === "") {
     $caption = $hitung[0]["nama"];
 }
 
-$dir = __DIR__ . "/../uploads/instan";
-if (!is_dir($dir)) {
-    @mkdir($dir, 0775, true);
+if (ZIMO_DB_DRIVER === "pgsql") {
+    $fotoRel = "";
+} else {
+    $dir = __DIR__ . "/../uploads/instan";
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    if (!is_dir($dir) || !is_writable($dir)) {
+        kirim(["success" => false, "message" => "Folder upload tidak bisa ditulis"], 500);
+    }
+    $namaFile = "instan_" . $userId . "_" . time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
+    $pathFile = $dir . "/" . $namaFile;
+    if (@file_put_contents($pathFile, $dataFoto) === false) {
+        kirim(["success" => false, "message" => "Gagal menyimpan foto"], 500);
+    }
+    $fotoRel = "uploads/instan/" . $namaFile;
 }
-if (!is_dir($dir) || !is_writable($dir)) {
-    kirim(["success" => false, "message" => "Folder upload tidak bisa ditulis"], 500);
-}
-$namaFile = "instan_" . $userId . "_" . time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
-$pathFile = $dir . "/" . $namaFile;
-if (@file_put_contents($pathFile, $dataFoto) === false) {
-    kirim(["success" => false, "message" => "Gagal menyimpan foto"], 500);
-}
-$fotoRel = "uploads/instan/" . $namaFile;
 
 $kalori = (int) round($total["kalori"]);
 jalankan(
@@ -77,7 +81,12 @@ jalankan(
     $userId, $fotoRel, $caption, $kalori,
     round($total["protein"], 1), round($total["lemak"], 1), round($total["karbo"], 1)
 );
-$instanId = mysqli_insert_id($koneksi);
+$instanId = idTerakhir();
+if (ZIMO_DB_DRIVER === "pgsql") {
+    $fotoRel = "instan/foto.php?id=" . $instanId;
+    jalankan("UPDATE instan SET foto = ? WHERE id = ?", "si", $fotoRel, $instanId);
+    jalankan("INSERT INTO instan_foto (instan_id, data, mime) VALUES (?, ?, ?)", "iss", $instanId, $base64, $mime);
+}
 foreach ($hitung as $h) {
     jalankan("INSERT INTO instan_item (instan_id, nama, gram, kalori) VALUES (?, ?, ?, ?)", "isii", $instanId, $h["nama"], $h["gram"], $h["kalori"]);
 }

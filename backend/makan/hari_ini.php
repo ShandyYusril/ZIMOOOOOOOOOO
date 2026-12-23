@@ -5,7 +5,7 @@ include "../koneksi.php";
 include "../helpers/db.php";
 
 $userId = wajibLogin();
-$data = ambilSemua("SELECT id, jenis, menu, kalori, protein, lemak, karbo, created_at FROM makan WHERE user_id = ? AND DATE(created_at) = CURDATE() ORDER BY id DESC", "i", $userId);
+$data = ambilSemua("SELECT id, jenis, menu, kalori, protein, lemak, karbo, created_at FROM makan WHERE user_id = ? AND DATE(created_at) = CURRENT_DATE ORDER BY id DESC", "i", $userId);
 foreach ($data as &$m) {
     $m["id"] = (int) $m["id"];
     $m["kalori"] = (int) $m["kalori"];

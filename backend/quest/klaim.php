@@ -16,11 +16,11 @@ if (!$quest) {
 if (progresQuest($userId, $quest["kode"]) < $quest["target"]) {
     kirim(["success" => false, "message" => "Quest belum selesai"], 400);
 }
-if (ambilSatu("SELECT id FROM quest_klaim WHERE user_id = ? AND quest_id = ? AND tanggal = CURDATE()", "ii", $userId, $questId)) {
+if (ambilSatu("SELECT id FROM quest_klaim WHERE user_id = ? AND quest_id = ? AND tanggal = CURRENT_DATE", "ii", $userId, $questId)) {
     kirim(["success" => false, "message" => "Hadiah sudah diambil"], 409);
 }
 
-jalankan("INSERT INTO quest_klaim (user_id, quest_id, tanggal) VALUES (?, ?, CURDATE())", "ii", $userId, $questId);
+jalankan("INSERT INTO quest_klaim (user_id, quest_id, tanggal) VALUES (?, ?, CURRENT_DATE)", "ii", $userId, $questId);
 tambahKoin($userId, (int) $quest["hadiah"]);
 catatStreak($userId);
 

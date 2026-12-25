@@ -37,9 +37,16 @@ function sisipkanUnik($tabelKolomNilai, $tipe = "", ...$param)
     return jalankan($sql, $tipe, ...$param);
 }
 
-function idTerakhir()
+// INSERT satu baris ke tabel yang punya kolom id, hasilnya id baris itu.
+// Di PostgreSQL id diambil dari INSERT itu sendiri: lastInsertId() bisa tertukar dengan milik
+// orang lain kalau koneksi lewat pooler (Neon, Supabase).
+function sisipkan($sql, $tipe = "", ...$param)
 {
     global $koneksi;
+    if (ZIMO_DB_DRIVER === "pgsql") {
+        return (int) jalankan("$sql RETURNING id", $tipe, ...$param)->fetchColumn();
+    }
+    jalankan($sql, $tipe, ...$param);
     return (int) $koneksi->lastInsertId();
 }
 

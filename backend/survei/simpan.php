@@ -35,13 +35,12 @@ $imt = hitungImt($berat, $tinggi);
 $status = statusImt($imt);
 $risiko = risikoAnemia($gender, $kesemutan, $kulitKering, $sayur, $minuman);
 
-jalankan(
+$id = sisipkan(
     "INSERT INTO survei (user_id, usia, gender, tinggi, berat, aktivitas, alergi, kesemutan, kulit_kering, sayur, minuman, risiko_anemia, imt, status)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     "iisidssiissids",
     $userId, $usia, $gender, $tinggi, $berat, $aktivitas, $alergi, $kesemutan, $kulitKering, $sayur, $minuman, $risiko, $imt, $status
 );
-$id = idTerakhir();
 
 kirim([
     "success" => true,

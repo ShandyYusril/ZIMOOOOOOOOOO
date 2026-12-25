@@ -6,7 +6,8 @@ Aplikasi edukasi gizi dengan karakter Zimo.
 | --- | --- |
 | `zimo_flutter/` | Aplikasi yang dipakai sekarang (Expo / React Native, bukan Flutter lagi). Cara menjalankan ada di `zimo_flutter/README.md` |
 | `backend/` | API PHP. Push ke `main` otomatis men-deploy folder ini ke Vercel |
-| `backend/db_sql/` | Skema database: `postgres.sql` (produksi), `zimo_flutter.sql` + `migrasi_instan.sql` (MySQL lokal). Jangan simpan data pengguna di sini |
+| `backend/db_sql/` | Skema database: `postgres.sql` (produksi), `zimo_flutter.sql` + `migrasi_instan.sql` (MySQL lokal). `pindah.php` = alat pemindah data Neon ke Supabase, cara pakainya ada di dalam file. Jangan simpan data pengguna di sini |
+| `supabase/` | Migrasi database Supabase untuk v1 (schema `zimo_v1`) dan urutan memasangnya, lihat `supabase/README.md` |
 | `datasets/` | Bahan desain: gambar layar, video, suara |
 | `_flutter_backup/` | Arsip aplikasi Flutter lama, hanya ada di laptop (tidak ikut git) |
 

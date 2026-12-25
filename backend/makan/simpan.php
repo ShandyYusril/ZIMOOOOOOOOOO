@@ -39,12 +39,11 @@ if ($menu === "") {
     $menu = $hitung[0][0];
 }
 $kalori = (int) round($total["kalori"]);
-jalankan(
+$makanId = sisipkan(
     "INSERT INTO makan (user_id, jenis, menu, kalori, protein, lemak, karbo) VALUES (?, ?, ?, ?, ?, ?, ?)",
     "issiddd",
     $userId, $jenis, mb_substr($menu, 0, 100), $kalori, round($total["protein"], 1), round($total["lemak"], 1), round($total["karbo"], 1)
 );
-$makanId = idTerakhir();
 foreach ($hitung as [$nama, $kategori, $gram, $kal]) {
     jalankan("INSERT INTO makan_item (makan_id, nama, kategori, gram, kalori) VALUES (?, ?, ?, ?, ?)", "issii", $makanId, $nama, $kategori, $gram, $kal);
 }

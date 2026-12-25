@@ -27,19 +27,18 @@ if ($instanId !== null && $instanId > 0) {
 }
 
 if ($instanId !== null) {
-    jalankan(
+    $id = sisipkan(
         "INSERT INTO pesan (pengirim_id, penerima_id, instan_id, isi, dibaca) VALUES (?, ?, ?, ?, 0)",
         "iiis",
         $userId, $temanId, $instanId, $isi
     );
 } else {
-    jalankan(
+    $id = sisipkan(
         "INSERT INTO pesan (pengirim_id, penerima_id, isi, dibaca) VALUES (?, ?, ?, 0)",
         "iis",
         $userId, $temanId, $isi
     );
 }
-$id = idTerakhir();
 $row = ambilSatu("SELECT id, pengirim_id, instan_id, isi, created_at FROM pesan WHERE id = ?", "i", $id);
 kirim([
     "success" => true,

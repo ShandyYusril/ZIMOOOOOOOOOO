@@ -6,19 +6,13 @@ date_default_timezone_set("Asia/Jakarta");
 $fileRahasia = __DIR__ . "/rahasia.php";
 if (is_file($fileRahasia)) require_once $fileRahasia;
 
-$urlDatabase = getenv("DATABASE_URL") ?: getenv("POSTGRES_URL") ?: "";
+// SUPABASE_DB_URL didahulukan. DATABASE_URL di Vercel diisi otomatis oleh Neon (database lama),
+// jadi kalau SUPABASE_DB_URL dihapus, server kembali memakai Neon.
+$urlDatabase = getenv("SUPABASE_DB_URL") ?: getenv("DATABASE_URL") ?: getenv("POSTGRES_URL") ?: "";
 
 if ($urlDatabase !== "") {
-    $bagian = parse_url($urlDatabase);
-    $hostDb = $bagian["host"] ?? "";
-    $portDb = $bagian["port"] ?? 5432;
-    $user = urldecode($bagian["user"] ?? "");
-    $pass = urldecode($bagian["pass"] ?? "");
-    $database = ltrim($bagian["path"] ?? "", "/");
-    parse_str($bagian["query"] ?? "", $query);
-    $sslmode = $query["sslmode"] ?? "require";
-    $endpointId = preg_replace('/-pooler$/', '', explode(".", $hostDb)[0]);
-    $dsn = "pgsql:host=$hostDb;port=$portDb;dbname=$database;sslmode=$sslmode;options=endpoint=$endpointId";
+    require_once __DIR__ . "/helpers/pg.php";
+    [$dsn, $user, $pass, $portDb] = bagianPostgres($urlDatabase);
     $driverDb = "pgsql";
 } else {
     // Saat diakses dari laptop/HP di jaringan lokal, pakai MySQL XAMPP.
@@ -50,12 +44,14 @@ if ($urlDatabase !== "") {
 }
 
 define("ZIMO_DB_DRIVER", $driverDb);
+// Port 6543 = transaction pooler Supabase, yang tidak mendukung prepared statement di server
+$prepareDiPhp = $driverDb === "pgsql" && (int) $portDb === 6543;
 
 try {
     $koneksi = new PDO($dsn, $user, $pass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::ATTR_EMULATE_PREPARES => $prepareDiPhp,
     ]);
     if ($driverDb === "mysql") {
         $koneksi->exec("SET time_zone = '+07:00'");

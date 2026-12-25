@@ -75,13 +75,12 @@ if (ZIMO_DB_DRIVER === "pgsql") {
 }
 
 $kalori = (int) round($total["kalori"]);
-jalankan(
+$instanId = sisipkan(
     "INSERT INTO instan (user_id, foto, caption, kalori, protein, lemak, karbo) VALUES (?, ?, ?, ?, ?, ?, ?)",
     "issiddd",
     $userId, $fotoRel, $caption, $kalori,
     round($total["protein"], 1), round($total["lemak"], 1), round($total["karbo"], 1)
 );
-$instanId = idTerakhir();
 if (ZIMO_DB_DRIVER === "pgsql") {
     $fotoRel = "instan/foto.php?id=" . $instanId;
     jalankan("UPDATE instan SET foto = ? WHERE id = ?", "si", $fotoRel, $instanId);

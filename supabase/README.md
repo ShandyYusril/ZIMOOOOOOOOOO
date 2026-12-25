@@ -30,8 +30,9 @@ Semua file migrasi aman dijalankan ulang.
 
 ## Status
 
-- 25 Des 2026: langkah 1-6 selesai di proyek Supabase `zimov1`. Produksi masih memakai Neon (langkah 7 belum).
-- Tepat sebelum langkah 7, salin ulang supaya data terbaru dari Neon ikut: jalankan `lepas_relasi.sql`, lalu `pindah.php ulang`, lalu migrasi relasi lagi.
+- 25 Des 2026: langkah 1-7 dijalankan di proyek Supabase `zimov1`. Data disalin ulang pukul 22:45 WIB, lalu produksi dideploy ulang dengan `SUPABASE_DB_URL`.
+- Jangan jalankan `pindah.php ulang` lagi setelah ini: isi Supabase akan ditimpa data lama dari Neon.
+- Neon dibiarkan sebagai cadangan. Data yang masuk setelah pindah tidak ada di Neon.
 - Dua relasi menemukan baris lama yang yatim (4 baris `makan_item`, 2 baris `survei`). Datanya dibiarkan, aplikasi tidak terganggu.
 
 ## Isi tabel

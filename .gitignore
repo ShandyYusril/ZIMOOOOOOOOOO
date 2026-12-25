@@ -1,12 +1,19 @@
+# Dependensi dan hasil build
 node_modules/
 .expo/
 dist/
+dist-check/
 web-build/
 *.jsbundle
 android/
 ios/
-.DS_Store
+
+# Rahasia dan file lokal
 backend/rahasia.php
-backend_update.zip
-zimo_flutter/backend_update.zip
+*.zip
+*.bundle
+.vscode/
+.DS_Store
+
+# Arsip aplikasi Flutter lama
 _flutter_backup/

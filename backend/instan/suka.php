@@ -18,7 +18,7 @@ if ($ada) {
     jalankan("DELETE FROM instan_suka WHERE id = ?", "i", (int) $ada["id"]);
     $suka = false;
 } else {
-    jalankan("INSERT IGNORE INTO instan_suka (instan_id, user_id) VALUES (?, ?)", "ii", $id, $userId);
+    sisipkanUnik("instan_suka (instan_id, user_id) VALUES (?, ?)", "ii", $id, $userId);
     $suka = true;
 }
 $jumlah = (int) (ambilSatu("SELECT COUNT(*) AS n FROM instan_suka WHERE instan_id = ?", "i", $id)["n"] ?? 0);

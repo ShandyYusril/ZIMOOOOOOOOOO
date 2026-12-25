@@ -3,6 +3,9 @@
 // File rahasia.php tidak ikut ke git.
 const DEEPSEEK_API_KEY = "sk-isi-api-key-deepseek-disini";
 
+// Kunci tanda tangan sesi login & tautan foto. Isi teks acak panjang, misalnya hasil: php -r "echo bin2hex(random_bytes(32));"
+const JWT_SECRET = "isi-teks-acak-panjang-disini";
+
 const DB_LOKAL_HOST = "localhost";
 const DB_LOKAL_USER = "root";
 const DB_LOKAL_PASS = "";

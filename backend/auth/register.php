@@ -15,8 +15,8 @@ if ($nama === "" || $email === "" || $password === "") {
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     kirim(["success" => false, "message" => "Format email tidak valid"], 400);
 }
-if (strlen($password) < 3) {
-    kirim(["success" => false, "message" => "Password minimal 3 karakter"], 400);
+if (strlen($password) < 8) {
+    kirim(["success" => false, "message" => "Password minimal 8 karakter"], 400);
 }
 if (ambilSatu("SELECT id FROM users WHERE email = ?", "s", $email)) {
     kirim(["success" => false, "message" => "Email sudah terdaftar"], 409);

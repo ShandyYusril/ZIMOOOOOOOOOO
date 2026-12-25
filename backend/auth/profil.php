@@ -34,8 +34,8 @@ if ($passwordBaru !== "") {
     if ($hash !== null && !password_verify($passwordLama, $hash)) {
         kirim(["success" => false, "message" => "Password lama salah"], 400);
     }
-    if (strlen($passwordBaru) < 3) {
-        kirim(["success" => false, "message" => "Password baru minimal 3 karakter"], 400);
+    if (strlen($passwordBaru) < 8) {
+        kirim(["success" => false, "message" => "Password baru minimal 8 karakter"], 400);
     }
     $hash = password_hash($passwordBaru, PASSWORD_DEFAULT);
 }

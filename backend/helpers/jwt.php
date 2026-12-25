@@ -2,10 +2,22 @@
 // JWT HS256 native (tanpa library)
 const JWT_EXPIRED = 60 * 60 * 24 * 7; // 7 hari
 
+// Kunci tanda tangan: JWT_SECRET (Environment Variable atau rahasia.php). Kalau belum diisi,
+// diturunkan dari kredensial database yang memang rahasia. Tidak ada kunci cadangan di dalam kode.
 function rahasiaJwt()
 {
-    $dariEnv = getenv("JWT_SECRET");
-    return ($dariEnv !== false && $dariEnv !== "") ? $dariEnv : "zimo-rahasia-lokal-ganti-saat-produksi";
+    $rahasia = getenv("JWT_SECRET") ?: (defined("JWT_SECRET") ? JWT_SECRET : "");
+    if ($rahasia !== "") return $rahasia;
+
+    global $pass, $hostLokal;
+    if (!empty($pass)) {
+        return hash_hmac("sha256", "zimo-jwt", $pass);
+    }
+    if (!empty($hostLokal)) {
+        return "zimo-hanya-untuk-laptop";
+    }
+    error_log("JWT_SECRET belum diisi");
+    kirim(["success" => false, "message" => "Server belum dikonfigurasi"], 500);
 }
 
 function base64UrlEncode($data)

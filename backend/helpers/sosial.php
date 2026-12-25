@@ -85,6 +85,20 @@ function hitungItemInstan($items)
     return [$hitung, $total];
 }
 
+// Tautan foto bertanda tangan: <Image> tidak bisa mengirim token login, jadi izinnya ada di URL.
+// Hanya diberikan lewat dataInstan (pemilik/teman). Kedaluwarsa dibulatkan per hari supaya cache tetap terpakai.
+function tandaFoto($instanId, $exp)
+{
+    return hash_hmac("sha256", "foto:" . (int) $instanId . ":" . (int) $exp, rahasiaJwt());
+}
+
+function urlFotoInstan($foto, $instanId)
+{
+    if (strpos((string) $foto, "instan/foto.php") !== 0) return $foto;
+    $exp = (intdiv(time(), 86400) + 2) * 86400;
+    return "instan/foto.php?id=" . (int) $instanId . "&exp=" . $exp . "&t=" . tandaFoto($instanId, $exp);
+}
+
 function dataInstan($row, $userId)
 {
     $author = ambilSatu("SELECT id, nama, nama_karakter FROM users WHERE id = ?", "i", (int) $row["user_id"]);
@@ -103,7 +117,7 @@ function dataInstan($row, $userId)
             "namaKarakter" => $author["nama_karakter"] ?? "",
         ],
         "saya" => ((int) $row["user_id"] === (int) $userId),
-        "foto" => $row["foto"],
+        "foto" => urlFotoInstan($row["foto"], $row["id"]),
         "caption" => $row["caption"] ?? "",
         "gizi" => [
             "kalori" => (int) $row["kalori"],

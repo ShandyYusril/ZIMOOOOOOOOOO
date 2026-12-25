@@ -28,6 +28,15 @@ function ambilSatu($sql, $tipe = "", ...$param)
     return $row === false ? null : $row;
 }
 
+// INSERT yang melewati baris duplikat (MySQL dan PostgreSQL punya sintaks berbeda)
+function sisipkanUnik($tabelKolomNilai, $tipe = "", ...$param)
+{
+    $sql = ZIMO_DB_DRIVER === "pgsql"
+        ? "INSERT INTO $tabelKolomNilai ON CONFLICT DO NOTHING"
+        : "INSERT IGNORE INTO $tabelKolomNilai";
+    return jalankan($sql, $tipe, ...$param);
+}
+
 function idTerakhir()
 {
     global $koneksi;

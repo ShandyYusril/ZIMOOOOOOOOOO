@@ -17,8 +17,8 @@ if (!$item) {
 // Latar: hanya satu. Baju: hanya satu per posisi (kepala/wajah/badan/tangan/kaki)
 if ($pakai) {
     jalankan(
-        "UPDATE item_user u JOIN item i ON i.id = u.item_id SET u.dipakai = 0
-         WHERE u.user_id = ? AND i.jenis = ? AND (i.jenis = 'latar' OR i.posisi = ?)",
+        "UPDATE item_user SET dipakai = 0
+         WHERE user_id = ? AND item_id IN (SELECT id FROM item WHERE jenis = ? AND (jenis = 'latar' OR posisi = ?))",
         "iss",
         $userId, $item["jenis"], $item["posisi"]
     );
